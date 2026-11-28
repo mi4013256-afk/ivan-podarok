@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#06070c" />
+    <title>Билет 01 — Неоновый квест для Вани</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="neon-backdrop" aria-hidden="true">
+      <div class="neon-grid"></div>
+      <div class="neon-scanline"></div>
+    </div>
+
+    <div class="page-shell">
+      <header class="topbar" aria-label="Статус билета">
+        <div class="topbar-brand">
+          <span class="ticket-badge mono" id="header-ticket-id">01 / 10</span>
+          <span class="topbar-title" id="header-brand-title">Подарочный квест</span>
+        </div>
+        <div class="topbar-actions">
+          <span class="topbar-step mono" id="header-step-label">Старт</span>
+          <button
+            type="button"
+            class="icon-btn"
+            id="sound-toggle"
+            aria-label="Переключить звук"
+            aria-pressed="true"
+            title="Звук"
+          ></button>
+        </div>
+      </header>
+
+      <main class="stage" id="app-stage" aria-live="polite">
+        <!-- Intro Screen -->
+        <section class="screen is-active" id="screen-intro" data-screen="intro">
+          <article class="ticket-card neon-border-card">
+            <div class="ticket-top">
+              <div class="ticket-meta-row">
+                <span class="mono meta-text" id="intro-serial">Серия DR-2026</span>
+                <span class="status-tag is-neon" id="intro-recipient">Для Вани</span>
+              </div>
+
+              <div class="ticket-hero-visual" aria-hidden="true">
+                <svg class="stamp-art" viewBox="0 0 360 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="0.5" y="0.5" width="359" height="155" rx="11.5" fill="#0B0F1A" stroke="#00E5FF" stroke-opacity="0.28" />
+                  <path d="M24 32H184M24 48H142M24 64H164" stroke="#00E5FF" stroke-opacity="0.22" stroke-width="1.5" stroke-linecap="round" />
+                  <path d="M24 114H120M24 126H92" stroke="#FF2E93" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round" />
+                  <!-- Neon barcode -->
+                  <g fill="#00E5FF" fill-opacity="0.78">
+                    <rect x="24" y="84" width="2" height="18" rx="1" />
+                    <rect x="29" y="84" width="4" height="18" rx="1" />
+                    <rect x="36" y="84" width="2" height="18" rx="1" />
+                    <rect x="41" y="84" width="5" height="18" rx="1" />
+                    <rect x="49" y="84" width="2" height="18" rx="1" />
+                    <rect x="54" y="84" width="3" height="18" rx="1" />
+                    <rect x="60" y="84" width="6" height="18" rx="1" />
+                    <rect x="69" y="84" width="2" height="18" rx="1" />
+                    <rect x="74" y="84" width="4" height="18" rx="1" />
+                    <rect x="81" y="84" width="2" height="18" rx="1" />
+                    <rect x="86" y="84" width="5" height="18" rx="1" />
+                    <rect x="94" y="84" width="3" height="18" rx="1" />
+                  </g>
+                  <!-- Neon ticket stamp -->
+                  <g class="stamp-rotator" transform="translate(268 78) rotate(-8)">
+                    <circle cx="0" cy="0" r="48" stroke="#00E5FF" stroke-width="2" stroke-dasharray="5 3" />
+                    <circle cx="0" cy="0" r="41" stroke="#FF2E93" stroke-width="1.25" stroke-opacity="0.78" />
+                    <text
+                      x="0"
+                      y="-7"
+                      text-anchor="middle"
+                      fill="#9CA6BE"
+                      font-family="JetBrains Mono, monospace"
+                      font-size="11"
+                      font-weight="500"
+                    >
+                      БИЛЕТ
+                    </text>
+                    <text
+                      x="0"
+                      y="17"
+                      text-anchor="middle"
+                      fill="#00E5FF"
+                      font-family="JetBrains Mono, monospace"
+                      font-size="22"
+                      font-weight="500"
+                    >
+                      №01
+                    </text>
+                  </g>
+                </svg>
+              </div>
+
+              <h1 class="hero-title" id="intro-title">С днём рождения, Ваня</h1>
+              <p class="hero-subhead" id="intro-subtitle"></p>
+            </div>
+
+            <div class="ticket-perforation" aria-hidden="true">
+              <span class="notch notch-left"></span>
+              <span class="perf-line"></span>
+              <span class="notch notch-right"></span>
+            </div>
+
+            <div class="ticket-bottom">
+              <dl class="ticket-facts">
+                <div class="fact-item">
+                  <dt class="fact-label">Вопросы</dt>
+                  <dd class="fact-value mono" id="intro-q-count">4 шт</dd>
+                </div>
+                <div class="fact-item">
+                  <dt class="fact-label">Финал</dt>
+                  <dd class="fact-value mono" id="intro-game-time">02:00</dd>
+                </div>
+                <div class="fact-item">
+                  <dt class="fact-label">Всего точек</dt>
+                  <dd class="fact-value mono">10 кодов</dd>
+                </div>
+              </dl>
+
+              <button type="button" class="btn btn-primary btn-full" id="btn-start-quiz">
+                <span>Начать проверку</span>
+                <span class="btn-icon" data-icon="arrow-right"></span>
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <!-- Quiz Screen -->
+        <section class="screen" id="screen-quiz" data-screen="quiz" hidden>
+          <article class="card quiz-card">
+            <div class="quiz-header">
+              <div class="quiz-progress-meta">
+                <span class="mono meta-text" id="quiz-counter">Вопрос 01 / 04</span>
+                <span class="mono meta-text is-cyan" id="quiz-score-pill">Верно: 0</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quiz-progress-track">
+                <div class="progress-fill" id="quiz-progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="quiz-body">
+              <p class="question-context" id="quiz-context"></p>
+              <h2 class="question-title" id="quiz-question"></h2>
+
+              <!-- Audio clip attachment (Q3) -->
+              <div class="audio-widget" id="quiz-audio-wrap" hidden>
+                <audio id="quiz-audio-el" preload="metadata"></audio>
+                <button type="button" class="audio-play-btn" id="audio-play-btn" aria-label="Воспроизвести голосовое">
+                  <span id="audio-play-icon"></span>
+                </button>
+                <div class="audio-track-col">
+                  <div class="audio-top-row">
+                    <span class="audio-label">Голосовое до 30 сек</span>
+                    <span class="mono audio-time" id="audio-time">00:00 / 00:30</span>
+                  </div>
+                  <div class="audio-bars-row">
+                    <div class="eq-bars" id="audio-eq" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <input
+                      type="range"
+                      class="audio-seek"
+                      id="audio-seek"
+                      min="0"
+                      max="100"
+                      value="0"
+                      aria-label="Перемотка записи"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Photo attachment (Q4) -->
+              <div class="photo-widget" id="quiz-photo-wrap" hidden>
+                <button type="button" class="photo-frame-btn" id="quiz-photo-btn" aria-label="Увеличить фото">
+                  <img id="quiz-photo-img" src="" alt="" />
+                  <span class="photo-zoom-tag mono">
+                    <span data-icon="maximize-2"></span>
+                    <span>Открыть крупно</span>
+                  </span>
+                </button>
+              </div>
+
+              <div class="options-list" id="quiz-options" role="radiogroup" aria-labelledby="quiz-question"></div>
+
+              <div class="feedback-box" id="quiz-feedback" hidden>
+                <div class="feedback-head">
+                  <span class="feedback-icon" id="quiz-feedback-icon"></span>
+                  <span class="feedback-verdict" id="quiz-feedback-verdict"></span>
+                </div>
+                <p class="feedback-note" id="quiz-feedback-note"></p>
+                <button type="button" class="btn btn-primary btn-full" id="btn-next-question">
+                  <span id="btn-next-label">Следующий вопрос</span>
+                  <span class="btn-icon" data-icon="arrow-right"></span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Briefing Screen -->
+        <section class="screen" id="screen-briefing" data-screen="briefing" hidden>
+          <article class="ticket-card neon-border-card">
+            <div class="ticket-top">
+              <div class="ticket-meta-row">
+                <span class="mono meta-text">Этап 02 / Финал</span>
+                <span class="mono meta-text is-cyan" id="briefing-quiz-result">Вопросы: 0 / 4</span>
+              </div>
+              <h2 class="section-title">Две минуты на неон-арене</h2>
+              <p class="section-lead">
+                Сейчас запустится таймер на <span class="mono is-cyan" id="briefing-duration-text">02:00</span>. Не отрывайся от экрана, пока отсчёт не дойдёт до нуля, иначе подсказка не откроется
+              </p>
+
+              <ul class="rules-list">
+                <li class="rule-row">
+                  <span class="rule-icon" data-icon="gift"></span>
+                  <div class="rule-copy">
+                    <span class="rule-title">Лови неоновые кубы и билеты</span>
+                    <span class="rule-desc">Води пальцем по экрану или нажимай стрелки влево и вправо</span>
+                  </div>
+                </li>
+                <li class="rule-row">
+                  <span class="rule-icon" data-icon="zap"></span>
+                  <div class="rule-copy">
+                    <span class="rule-title">Разгоняй серию до x4</span>
+                    <span class="rule-desc">Подряд пойманные бонусы умножают очки, а зелёный кристалл включает магнит</span>
+                  </div>
+                </li>
+                <li class="rule-row">
+                  <span class="rule-icon" data-icon="shield-alert"></span>
+                  <div class="rule-copy">
+                    <span class="rule-title">Уворачивайся от красных мин</span>
+                    <span class="rule-desc">Удар сбивает серию и снимает 30 очков, но таймер продолжает идти</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="ticket-perforation" aria-hidden="true">
+              <span class="notch notch-left"></span>
+              <span class="perf-line"></span>
+              <span class="notch notch-right"></span>
+            </div>
+
+            <div class="ticket-bottom">
+              <button type="button" class="btn btn-primary btn-full" id="btn-start-game">
+                <span>Запустить таймер</span>
+                <span class="btn-icon" data-icon="play"></span>
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <!-- Mini-Game Screen -->
+        <section class="screen" id="screen-game" data-screen="game" hidden>
+          <article class="card game-card">
+            <div class="game-hud">
+              <div class="hud-cell">
+                <span class="hud-label">Осталось</span>
+                <span class="hud-value mono is-accent" id="game-timer">02:00</span>
+              </div>
+              <div class="hud-cell">
+                <span class="hud-label">Волна</span>
+                <span class="hud-value mono" id="game-wave">1 / 4</span>
+              </div>
+              <div class="hud-cell hud-cell-right">
+                <span class="hud-label">Счёт</span>
+                <span class="hud-value mono" id="game-score">0</span>
+              </div>
+            </div>
+
+            <div class="canvas-wrap" id="canvas-wrap">
+              <canvas id="game-canvas" aria-label="Мини-игра Неон-арена"></canvas>
+              <div class="game-status-bar">
+                <span class="mono meta-text is-cyan" id="game-combo">Серия x1</span>
+                <span class="meta-text" id="game-wave-name">Разминка</span>
+              </div>
+            </div>
+
+            <div class="game-controls-hint" aria-label="Подсказка по управлению">
+              <span class="meta-text">Тяни по полю или жми</span>
+              <span class="controls-keys">
+                <kbd class="keycap mono">←</kbd>
+                <kbd class="keycap mono">→</kbd>
+              </span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Final Result Screen -->
+        <section class="screen" id="screen-result" data-screen="result" hidden>
+          <article class="ticket-card neon-border-card">
+            <div class="ticket-top">
+              <div class="ticket-meta-row">
+                <span class="mono meta-text">Билет 01 пройден</span>
+                <span class="status-tag is-success">Доступ открыт</span>
+              </div>
+
+              <h2 class="section-title" id="result-rank-title">Операция выполнена</h2>
+              <p class="section-lead" id="result-rank-desc"></p>
+
+              <dl class="result-stats">
+                <div class="stat-box">
+                  <dt class="stat-label">Мемасы</dt>
+                  <dd class="stat-value mono" id="result-quiz-score">0 / 4</dd>
+                </div>
+                <div class="stat-box">
+                  <dt class="stat-label">Очки в игре</dt>
+                  <dd class="stat-value mono" id="result-game-score">0</dd>
+                </div>
+                <div class="stat-box">
+                  <dt class="stat-label">Макс серия</dt>
+                  <dd class="stat-value mono" id="result-max-combo">x1</dd>
+                </div>
+              </dl>
+
+              <div class="clue-panel">
+                <div class="clue-head">
+                  <span class="clue-icon" data-icon="map-pin"></span>
+                  <span class="clue-title">Что делать прямо сейчас</span>
+                </div>
+                <p class="clue-text" id="result-final-clue"></p>
+              </div>
+            </div>
+
+            <div class="ticket-perforation" aria-hidden="true">
+              <span class="notch notch-left"></span>
+              <span class="perf-line"></span>
+              <span class="notch notch-right"></span>
+            </div>
+
+            <div class="ticket-bottom result-actions">
+              <button type="button" class="btn btn-secondary btn-full" id="btn-replay-game">
+                <span class="btn-icon" data-icon="rotate-ccw"></span>
+                <span>Сыграть ещё раз</span>
+              </button>
+              <button type="button" class="btn-link" id="btn-restart-all">Пройти квиз заново</button>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <!-- Photo Lightbox -->
+    <div class="lightbox" id="photo-lightbox" hidden role="dialog" aria-modal="true" aria-label="Фото крупным планом">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Закрыть фото"></button>
+      <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+    </div>
+
+    <script defer src="./data/site-config.js"></script>
+    <script defer src="./scripts/icons.js"></script>
+    <script defer src="./scripts/sound.js"></script>
+    <script defer src="./scripts/game.js"></script>
+    <script defer src="./scripts/app.js"></script>
+  </body>
+</html>

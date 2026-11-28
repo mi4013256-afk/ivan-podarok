@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#06070c" />
+    <title>Билет 04 — Неоновый квест для Вани</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="neon-backdrop" aria-hidden="true">
+      <div class="neon-grid"></div>
+      <div class="neon-scanline"></div>
+    </div>
+
+    <div class="page-shell">
+      <header class="topbar" aria-label="Статус билета">
+        <div class="topbar-brand">
+          <span class="ticket-badge mono" id="header-ticket-id">04 / 10</span>
+          <span class="topbar-title" id="header-brand-title">Подарочный квест</span>
+        </div>
+        <div class="topbar-actions">
+          <span class="topbar-step mono" id="header-step-label">Старт</span>
+          <button
+            type="button"
+            class="icon-btn"
+            id="sound-toggle"
+            aria-label="Переключить звук"
+            aria-pressed="true"
+            title="Звук"
+          ></button>
+        </div>
+      </header>
+
+      <main class="stage" id="app-stage" aria-live="polite">
+        <!-- Intro Screen -->
+        <section class="screen is-active" id="screen-intro" data-screen="intro">
+          <article class="ticket-card neon-border-card">
+            <div class="ticket-top">
+              <div class="ticket-meta-row">
+                <span class="mono meta-text" id="intro-serial">Серия DR-2026</span>
+                <span class="status-tag is-neon" id="intro-recipient">Для Вани</span>
+              </div>
+
+              <div class="ticket-hero-visual" aria-hidden="true">
+                <svg class="stamp-art" viewBox="0 0 360 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="0.5" y="0.5" width="359" height="155" rx="11.5" fill="#0B0F1A" stroke="#FFB800" stroke-opacity="0.32" />
+                  <path d="M24 32H184M24 48H142M24 64H164" stroke="#FFB800" stroke-opacity="0.24" stroke-width="1.5" stroke-linecap="round" />
+                  <path d="M24 114H120M24 126H92" stroke="#00E5FF" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round" />
+                  <g fill="#FFB800" fill-opacity="0.82">
+                    <rect x="24" y="84" width="3" height="18" rx="1" />
+                    <rect x="30" y="84" width="2" height="18" rx="1" />
+                    <rect x="35" y="84" width="4" height="18" rx="1" />
+                    <rect x="42" y="84" width="2" height="18" rx="1" />
+                    <rect x="47" y="84" width="6" height="18" rx="1" />
+                    <rect x="56" y="84" width="2" height="18" rx="1" />
+                    <rect x="61" y="84" width="4" height="18" rx="1" />
+                    <rect x="68" y="84" width="3" height="18" rx="1" />
+                    <rect x="74" y="84" width="5" height="18" rx="1" />
+                    <rect x="82" y="84" width="2" height="18" rx="1" />
+                    <rect x="87" y="84" width="4" height="18" rx="1" />
+                    <rect x="94" y="84" width="3" height="18" rx="1" />
+                  </g>
+                  <g class="stamp-rotator" transform="translate(268 78) rotate(-8)">
+                    <circle cx="0" cy="0" r="48" stroke="#FFB800" stroke-width="2" stroke-dasharray="5 3" />
+                    <circle cx="0" cy="0" r="41" stroke="#00E5FF" stroke-width="1.25" stroke-opacity="0.8" />
+                    <text
+                      x="0"
+                      y="-7"
+                      text-anchor="middle"
+                      fill="#9CA6BE"
+                      font-family="JetBrains Mono, monospace"
+                      font-size="11"
+                      font-weight="500"
+                    >
+                      БИЛЕТ
+                    </text>
+                    <text
+                      x="0"
+                      y="17"
+                      text-anchor="middle"
+                      fill="#FFB800"
+                      font-family="JetBrains Mono, monospace"
+                      font-size="22"
+                      font-weight="500"
+                    >
+                      №04
+                    </text>
+                  </g>
+                </svg>
+              </div>
+
+              <h1 class="hero-title" id="intro-title">Четвёртый билет найден</h1>
+              <p class="hero-subhead" id="intro-subtitle"></p>
+            </div>
+
+            <div class="ticket-perforation" aria-hidden="true">
+              <span class="notch notch-left"></span>
+              <span class="perf-line"></span>
+              <span class="notch notch-right"></span>
+            </div>
+
+            <div class="ticket-bottom">
+              <dl class="ticket-facts ticket-facts-2">
+                <div class="fact-item">
+                  <dt class="fact-label">Вопросы</dt>
+                  <dd class="fact-value mono" id="intro-q-count">4 шт</dd>
+                </div>
+                <div class="fact-item">
+                  <dt class="fact-label">Этап</dt>
+                  <dd class="fact-value mono">04 / 10</dd>
+                </div>
+              </dl>
+
+              <button type="button" class="btn btn-primary btn-full" id="btn-start-quiz">
+                <span>Начать проверку</span>
+                <span class="btn-icon" data-icon="arrow-right"></span>
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <!-- Quiz Screen -->
+        <section class="screen" id="screen-quiz" data-screen="quiz" hidden>
+          <article class="card quiz-card">
+            <div class="quiz-header">
+              <div class="quiz-progress-meta">
+                <span class="mono meta-text" id="quiz-counter">Вопрос 01 / 04</span>
+                <span class="mono meta-text is-accent" id="quiz-score-pill">Верно: 0</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quiz-progress-track">
+                <div class="progress-fill" id="quiz-progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="quiz-body">
+              <p class="question-context" id="quiz-context"></p>
+              <h2 class="question-title" id="quiz-question"></h2>
+
+              <!-- Audio attachment (Q2) -->
+              <div class="audio-widget" id="quiz-audio-wrap" hidden>
+                <audio id="quiz-audio-el" preload="metadata"></audio>
+                <button type="button" class="audio-play-btn" id="audio-play-btn" aria-label="Воспроизвести голосовое">
+                  <span id="audio-play-icon"></span>
+                </button>
+                <div class="audio-track-col">
+                  <div class="audio-top-row">
+                    <span class="audio-label" id="audio-label">Голосовое до 1.5 сек</span>
+                    <span class="mono audio-time" id="audio-time">00:00 / 00:02</span>
+                  </div>
+                  <div class="audio-bars-row">
+                    <div class="eq-bars" id="audio-eq" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <input
+                      type="range"
+                      class="audio-seek"
+                      id="audio-seek"
+                      min="0"
+                      max="100"
+                      value="0"
+                      aria-label="Перемотка записи"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Video attachment (Q4) -->
+              <div class="video-widget" id="quiz-video-wrap" hidden>
+                <div class="video-frame">
+                  <video id="quiz-video-el" playsinline controls preload="metadata"></video>
+                </div>
+                <div class="video-bar">
+                  <span class="mono meta-text" id="video-label">Обрезано до 00:30</span>
+                  <button type="button" class="video-replay-btn mono" id="video-replay-btn">
+                    <span data-icon="rotate-ccw"></span>
+                    <span>Повторить</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="options-list" id="quiz-options" role="radiogroup" aria-labelledby="quiz-question"></div>
+
+              <div class="feedback-box" id="quiz-feedback" hidden>
+                <div class="feedback-head">
+                  <span class="feedback-icon" id="quiz-feedback-icon"></span>
+                  <span class="feedback-verdict" id="quiz-feedback-verdict"></span>
+                </div>
+                <p class="feedback-note" id="quiz-feedback-note"></p>
+                <button type="button" class="btn btn-primary btn-full" id="btn-next-question">
+                  <span id="btn-next-label">Следующий вопрос</span>
+                  <span class="btn-icon" data-icon="arrow-right"></span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Final Result Screen -->
+        <section class="screen" id="screen-result" data-screen="result" hidden>
+          <article class="ticket-card neon-border-card">
+            <div class="ticket-top">
+              <div class="ticket-meta-row">
+                <span class="mono meta-text">Билет 04 пройден</span>
+                <span class="status-tag is-success">Доступ открыт</span>
+              </div>
+
+              <h2 class="section-title" id="result-rank-title">Билет закрыт</h2>
+              <p class="section-lead" id="result-rank-desc"></p>
+
+              <dl class="result-stats result-stats-2">
+                <div class="stat-box">
+                  <dt class="stat-label">Мемасы</dt>
+                  <dd class="stat-value mono" id="result-quiz-score">0 / 4</dd>
+                </div>
+                <div class="stat-box">
+                  <dt class="stat-label">Точность</dt>
+                  <dd class="stat-value mono" id="result-accuracy">0%</dd>
+                </div>
+              </dl>
+
+              <div class="clue-panel">
+                <div class="clue-head">
+                  <span class="clue-icon" data-icon="map-pin"></span>
+                  <span class="clue-title">Куда идти дальше</span>
+                </div>
+                <p class="clue-text" id="result-final-clue"></p>
+              </div>
+            </div>
+
+            <div class="ticket-perforation" aria-hidden="true">
+              <span class="notch notch-left"></span>
+              <span class="perf-line"></span>
+              <span class="notch notch-right"></span>
+            </div>
+
+            <div class="ticket-bottom result-actions">
+              <button type="button" class="btn btn-secondary btn-full" id="btn-restart-all">
+                <span class="btn-icon" data-icon="rotate-ccw"></span>
+                <span>Пройти квиз заново</span>
+              </button>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script defer src="./data/site-config.js"></script>
+    <script defer src="./scripts/icons.js"></script>
+    <script defer src="./scripts/sound.js"></script>
+    <script defer src="./scripts/app.js"></script>
+  </body>
+</html>
