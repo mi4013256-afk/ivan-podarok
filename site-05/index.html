@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#06070c" />
+    <title>Билет 05 — Архив 2025 / 2024</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="neon-backdrop" aria-hidden="true">
+      <div class="neon-grid"></div>
+      <div class="neon-scanline"></div>
+    </div>
+
+    <div class="page-shell">
+      <header class="topbar" aria-label="Статус билета">
+        <div class="topbar-brand">
+          <span class="ticket-badge mono" id="header-ticket-id">05 / 10</span>
+          <span class="topbar-title" id="header-brand-title">Архив воспоминаний</span>
+        </div>
+        <div class="topbar-actions">
+          <span class="topbar-step mono" id="header-step-label">Старт</span>
+          <button
+            type="button"
+            class="icon-btn"
+            id="sound-toggle"
+            aria-label="Переключить звук"
+            aria-pressed="true"
+            title="Звук"
+          ></button>
+        </div>
+      </header>
+
+      <main class="stage" id="app-stage" aria-live="polite">
+        <!-- Intro Screen -->
+        <section class="screen is-active" id="screen-intro" data-screen="intro">
+          <article class="ticket-card neon-border-card">
+            <div class="ticket-top">
+              <div class="ticket-meta-row">
+                <span class="mono meta-text" id="intro-serial">Серия DR-2026</span>
+                <span class="status-tag is-neon" id="intro-recipient">Для Вани</span>
+              </div>
+
+              <div class="ticket-hero-visual" aria-hidden="true">
+                <svg class="stamp-art" viewBox="0 0 360 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="0.5" y="0.5" width="359" height="155" rx="11.5" fill="#0B0F1A" stroke="#A855F7" stroke-opacity="0.35" />
+                  <path d="M24 32H184M24 48H142M24 64H164" stroke="#A855F7" stroke-opacity="0.28" stroke-width="1.5" stroke-linecap="round" />
+                  <path d="M24 114H120M24 126H92" stroke="#00E5FF" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round" />
+                  <g fill="#A855F7" fill-opacity="0.82">
+                    <rect x="24" y="84" width="4" height="18" rx="1" />
+                    <rect x="31" y="84" width="2" height="18" rx="1" />
+                    <rect x="36" y="84" width="5" height="18" rx="1" />
+                    <rect x="44" y="84" width="2" height="18" rx="1" />
+                    <rect x="49" y="84" width="3" height="18" rx="1" />
+                    <rect x="55" y="84" width="5" height="18" rx="1" />
+                    <rect x="63" y="84" width="2" height="18" rx="1" />
+                    <rect x="68" y="84" width="4" height="18" rx="1" />
+                    <rect x="75" y="84" width="3" height="18" rx="1" />
+                    <rect x="81" y="84" width="6" height="18" rx="1" />
+                    <rect x="90" y="84" width="2" height="18" rx="1" />
+                    <rect x="95" y="84" width="3" height="18" rx="1" />
+                  </g>
+                  <g class="stamp-rotator" transform="translate(268 78) rotate(-8)">
+                    <circle cx="0" cy="0" r="48" stroke="#A855F7" stroke-width="2" stroke-dasharray="5 3" />
+                    <circle cx="0" cy="0" r="41" stroke="#00E5FF" stroke-width="1.25" stroke-opacity="0.8" />
+                    <text
+                      x="0"
+                      y="-7"
+                      text-anchor="middle"
+                      fill="#9CA6BE"
+                      font-family="JetBrains Mono, monospace"
+                      font-size="11"
+                      font-weight="500"
+                    >
+                      БИЛЕТ
+                    </text>
+                    <text
+                      x="0"
+                      y="17"
+                      text-anchor="middle"
+                      fill="#C084FC"
+                      font-family="JetBrains Mono, monospace"
+                      font-size="22"
+                      font-weight="500"
+                    >
+                      №05
+                    </text>
+                  </g>
+                </svg>
+              </div>
+
+              <h1 class="hero-title" id="intro-title">Капсула времени</h1>
+              <p class="hero-subhead" id="intro-subtitle"></p>
+            </div>
+
+            <div class="ticket-perforation" aria-hidden="true">
+              <span class="notch notch-left"></span>
+              <span class="perf-line"></span>
+              <span class="notch notch-right"></span>
+            </div>
+
+            <div class="ticket-bottom">
+              <dl class="ticket-facts ticket-facts-2">
+                <div class="fact-item">
+                  <dt class="fact-label">Годы</dt>
+                  <dd class="fact-value mono">2025 / 2024</dd>
+                </div>
+                <div class="fact-item">
+                  <dt class="fact-label">Этап</dt>
+                  <dd class="fact-value mono">05 / 10</dd>
+                </div>
+              </dl>
+
+              <button type="button" class="btn btn-primary btn-full" id="btn-open-archive">
+                <span>Открыть архив</span>
+                <span class="btn-icon" data-icon="arrow-right"></span>
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <!-- Archive Screen -->
+        <section class="screen" id="screen-archive" data-screen="archive" hidden>
+          <article class="card archive-card">
+            <div class="year-tabs" role="tablist" aria-label="Выбор года">
+              <button type="button" class="year-tab is-active" role="tab" aria-selected="true" data-year="2025" id="tab-2025">
+                <span class="year-tab-main mono">2025</span>
+                <span class="year-tab-sub">1 год назад</span>
+              </button>
+              <button type="button" class="year-tab" role="tab" aria-selected="false" data-year="2024" id="tab-2024">
+                <span class="year-tab-main mono">2024</span>
+                <span class="year-tab-sub">2 года назад</span>
+              </button>
+            </div>
+
+            <div class="archive-meta-bar">
+              <span class="mono meta-text" id="archive-summary">7 фото · ноябрь 2025</span>
+              <span class="mono meta-text is-accent" id="archive-year-badge">2025</span>
+            </div>
+
+            <div class="media-gallery" id="media-gallery"></div>
+
+            <div class="clue-panel">
+              <div class="clue-head">
+                <span class="clue-icon" data-icon="map-pin"></span>
+                <span class="clue-title">Следующий шаг</span>
+              </div>
+              <p class="clue-text" id="archive-final-clue"></p>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <!-- Photo Lightbox -->
+    <div class="lightbox" id="photo-lightbox" hidden role="dialog" aria-modal="true" aria-label="Просмотр фото">
+      <div class="lightbox-topbar">
+        <span class="mono meta-text" id="lightbox-counter">1 / 7</span>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Закрыть"></button>
+      </div>
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav" id="lightbox-prev" aria-label="Предыдущее фото"></button>
+        <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+        <button type="button" class="lightbox-nav" id="lightbox-next" aria-label="Следующее фото"></button>
+      </div>
+      <p class="mono lightbox-caption" id="lightbox-caption"></p>
+    </div>
+
+    <script defer src="./data/site-config.js"></script>
+    <script defer src="./scripts/icons.js"></script>
+    <script defer src="./scripts/sound.js"></script>
+    <script defer src="./scripts/app.js"></script>
+  </body>
+</html>
